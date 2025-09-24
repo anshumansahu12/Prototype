@@ -1,0 +1,255 @@
+<!-- Report Issue Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue - Citizen Connect</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+        .map-container {
+            background-image: url('http://static.photos/cityscape/1024x576/42');
+            background-size: cover;
+            background-position: center;
+        }
+        .sentiment-positive { background-color: #d1fae5; color: #065f46; }
+        .sentiment-negative { background-color: #fee2e2; color: #991b1b; }
+        .sentiment-neutral { background-color: #fef3c7; color: #92400e; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="map" class="text-indigo-600 h-8 w-8"></i>
+                        <span class="ml-2 text-xl font-bold text-gray-900">Citizen Connect</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="report.html" class="text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Report Issue</a>
+                    <a href="track.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Track Status</a>
+                    <a href="about.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="admin.html" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">Admin Login</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl" data-aos="fade-down">
+                    Report a Civic Issue
+                </h1>
+                <p class="mt-4 max-w-lg mx-auto text-xl" data-aos="fade-up" data-aos-delay="100">
+                    Help improve your city by reporting problems you encounter. Our AI will analyze your report for urgency.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Form -->
+    <div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="bg-white shadow rounded-lg overflow-hidden">
+            <div class="px-6 py-8 sm:p-10">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Issue Details</h2>
+                
+                <form id="issueForm">
+                    <!-- Issue Category -->
+                    <div class="mb-6">
+                        <label for="category" class="block text-sm font-medium text-gray-700 mb-2">Issue Category</label>
+                        <select id="category" name="category" class="mt-1 block w-full py-2 px-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                            <option value="">Select a category</option>
+                            <option value="water">Water Supply Issue</option>
+                            <option value="sanitation">Sanitation & Garbage</option>
+                            <option value="electricity">Electricity & Streetlights</option>
+                            <option value="roads">Roads & Potholes</option>
+                            <option value="parks">Parks & Public Spaces</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="mb-6">
+                        <label for="location" class="block text-sm font-medium text-gray-700 mb-2">Location</label>
+                        <div class="flex space-x-4">
+                            <input type="text" id="location" name="location" class="flex-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Enter address or landmark">
+                            <button type="button" id="getLocation" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
+                                <i data-feather="map-pin" class="mr-2 h-4 w-4"></i>
+                                Use My Location
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-6">
+                        <label for="description" class="block text-sm font-medium text-gray-700 mb-2">Issue Description</label>
+                        <textarea id="description" name="description" rows="4" class="shadow-sm focus:ring-indigo-500 focus:border-indigo-500 mt-1 block w-full sm:text-sm border border-gray-300 rounded-md" placeholder="Describe the issue in detail..."></textarea>
+                        <p class="mt-1 text-sm text-gray-500">Our AI will analyze your description to prioritize urgent issues.</p>
+                        
+                        <!-- Sentiment Analysis Result -->
+                        <div id="sentimentResult" class="mt-3 hidden p-3 rounded-md">
+                            <div class="flex items-center">
+                                <i data-feather="alert-circle" class="mr-2"></i>
+                                <span id="sentimentText"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div class="mb-6">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Photo Evidence (Optional)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                            <div class="space-y-1 text-center">
+                                <i data-feather="camera" class="mx-auto h-12 w-12 text-gray-400"></i>
+                                <div class="flex text-sm text-gray-600">
+                                    <label for="photo" class="relative cursor-pointer bg-white rounded-md font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500">
+                                        <span>Upload a photo</span>
+                                        <input id="photo" name="photo" type="file" class="sr-only" accept="image/*">
+                                    </label>
+                                    <p class="pl-1">or drag and drop</p>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, GIF up to 10MB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="mb-6">
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email (Optional - for status updates)</label>
+                        <input type="email" id="email" name="email" class="mt-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="your.email@example.com">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="mt-8">
+                        <button type="submit" class="w-full inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i data-feather="send" class="mr-2"></i>
+                            Submit Issue Report
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">About</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Our Mission</a></li>
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Team</a></li>
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Support</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Terms</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Connect</h3>
+                    <div class="mt-4 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="linkedin" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-400 text-center">&copy; 2023 Citizen Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+        feather.replace();
+        
+        // Simulate AI sentiment analysis
+        document.getElementById('description').addEventListener('input', function() {
+            const description = this.value;
+            const sentimentResult = document.getElementById('sentimentResult');
+            const sentimentText = document.getElementById('sentimentText');
+            
+            if (description.length > 10) {
+                // Simple sentiment analysis simulation
+                let sentiment = 'neutral';
+                let message = 'Issue appears to be routine.';
+                
+                const negativeWords = ['urgent', 'emergency', 'dangerous', 'critical', 'broken', 'damage', 'accident', 'hazard'];
+                const positiveWords = ['minor', 'small', 'suggestion', 'improvement', 'cosmetic'];
+                
+                const lowerDesc = description.toLowerCase();
+                
+                if (negativeWords.some(word => lowerDesc.includes(word))) {
+                    sentiment = 'negative';
+                    message = 'Issue appears to be urgent based on your description. Priority raised.';
+                } else if (positiveWords.some(word => lowerDesc.includes(word))) {
+                    sentiment = 'positive';
+                    message = 'Issue appears to be non-urgent. Will be scheduled accordingly.';
+                }
+                
+                sentimentResult.className = `mt-3 p-3 rounded-md sentiment-${sentiment}`;
+                sentimentText.textContent = message;
+                sentimentResult.classList.remove('hidden');
+            } else {
+                sentimentResult.classList.add('hidden');
+            }
+        });
+        
+        // Get user location
+        document.getElementById('getLocation').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    // In a real app, you would reverse geocode the coordinates
+                    document.getElementById('location').value = 'Location detected (approximate address)';
+                });
+            } else {
+                alert('Geolocation is not supported by this browser.');
+            }
+        });
+        
+        // Form submission
+        document.getElementById('issueForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // In a real app, you would submit to a backend
+            alert('Issue reported successfully! You will receive a tracking ID shortly.');
+            this.reset();
+            document.getElementById('sentimentResult').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

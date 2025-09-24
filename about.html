@@ -1,0 +1,443 @@
+<!-- About Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Citizen Connect</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .ai-highlight {
+            background: linear-gradient(120deg, #a78bfa 0%, #a78bfa 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+        }
+        .team-card:hover img {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="map" class="text-indigo-600 h-8 w-8"></i>
+                        <span class="ml-2 text-xl font-bold text-gray-900">Citizen Connect</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="report.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Report Issue</a>
+                    <a href="track.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Track Status</a>
+                    <a href="about.html" class="text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="admin.html" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">Admin Login</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl" data-aos="fade-down">
+                    About Citizen Connect
+                </h1>
+                <p class="mt-6 max-w-lg mx-auto text-xl" data-aos="fade-up" data-aos-delay="100">
+                    Revolutionizing civic issue resolution through technology and community participation.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Our Mission</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Building Better Cities Together
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Citizen Connect bridges the gap between citizens and municipal authorities through an intelligent platform that makes civic issue reporting and resolution efficient, transparent, and community-driven.
+                </p>
+            </div>
+
+            <div class="mt-10">
+                <div class="space-y-10 md:space-y-0 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-10">
+                    <div class="relative" data-aos="fade-right">
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i data-feather="target"></i>
+                        </div>
+                        <div class="ml-16">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Problem Statement</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                Cities struggle with real-time issue identification and resolution. Common problems like potholes, broken streetlights, and garbage pileups often go unreported or get lost in bureaucratic processes, leading to delayed action and frustrated citizens.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="relative" data-aos="fade-left">
+                        <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i data-feather="zap"></i>
+                        </div>
+                        <div class="ml-16">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900">Our Solution</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                A mobile-first platform that enables citizens to report issues with photos and GPS location, while using <span class="ai-highlight font-medium">AI-powered analysis</span> to automatically prioritize urgent problems for faster resolution.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI-Powered Features -->
+    <div class="py-12 bg-indigo-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Technology</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    AI-Powered Intelligence
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Our innovative AI system analyzes both images and text to ensure efficient issue categorization and prioritization.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="bg-white rounded-lg shadow-md p-6 feature-card" data-aos="zoom-in">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 text-green-600 mb-4">
+                        <i data-feather="image"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Image Recognition</h3>
+                    <p class="text-gray-600">
+                        Our AI analyzes uploaded photos to automatically detect and categorize issues like potholes, garbage piles, broken streetlights, and water leaks.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 feature-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="bar-chart-2"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Smart Prioritization</h3>
+                    <p class="text-gray-600">
+                        Issues are automatically ranked based on severity, location density, and category, ensuring resources are allocated where they're needed most.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 feature-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-100 text-purple-600 mb-4">
+                        <i data-feather="trending-up"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Duplicate Detection</h3>
+                    <p class="text-gray-600">
+                        Our system identifies similar reports in the same area, preventing duplicate tickets and consolidating community efforts for faster resolution.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-indigo-100 rounded-lg p-6" data-aos="fade-up">
+                <div class="flex">
+                    <div class="flex-shrink-0">
+                        <i data-feather="info" class="h-6 w-6 text-indigo-600"></i>
+                    </div>
+                    <div class="ml-3">
+                        <h3 class="text-sm font-medium text-indigo-800">How Our AI Works</h3>
+                        <div class="mt-2 text-sm text-indigo-700">
+                            <p>When you report an issue, our AI analyzes multiple factors:</p>
+                            <ul class="list-disc pl-5 mt-2 space-y-1">
+                                <li><strong>Image analysis</strong> to identify the type and severity of the issue</li>
+                                <li><strong>Location data</strong> to route to the correct department</li>
+                                <li><strong>Historical data</strong> to identify recurring problems in the area</li>
+                                <li><strong>Community upvotes</strong> to prioritize popular issues</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Process</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    How Citizen Connect Works
+                </p>
+            </div>
+
+            <div class="mt-10">
+                <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center text-center" data-aos="fade-up">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-600">
+                            <span class="text-xl font-bold">1</span>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Report Issue</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                Citizen reports an issue with photo, location, and description. Our AI analyzes the report for categorization.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-600">
+                            <span class="text-xl font-bold">2</span>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">AI Analysis & Routing</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                AI categorizes and prioritizes the issue. System automatically routes it to the appropriate department.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-600">
+                            <span class="text-xl font-bold">3</span>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Resolution</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                Department workers receive the issue, resolve it, and upload proof of completion.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-600">
+                            <span class="text-xl font-bold">4</span>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Verification & Feedback</h3>
+                            <p class="mt-2 text-base text-gray-600">
+                                Citizen receives notification and can verify the resolution. Community feedback improves the system.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Stats -->
+    <div class="bg-indigo-700">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl" data-aos="fade-up">
+                    Our Impact in Numbers
+                </h2>
+                <p class="mt-3 text-xl text-indigo-200 sm:mt-4" data-aos="fade-up" data-aos-delay="100">
+                    Citizen Connect has transformed how cities address civic issues through technology.
+                </p>
+            </div>
+            <dl class="mt-10 text-center sm:max-w-3xl sm:mx-auto sm:grid sm:grid-cols-3 sm:gap-8">
+                <div class="flex flex-col" data-aos="fade-up" data-aos-delay="200">
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-indigo-200">
+                        Issues Resolved
+                    </dt>
+                    <dd class="order-1 text-5xl font-extrabold text-white">
+                        12,458
+                    </dd>
+                </div>
+                <div class="flex flex-col mt-10 sm:mt-0" data-aos="fade-up" data-aos-delay="300">
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-indigo-200">
+                        Active Citizens
+                    </dt>
+                    <dd class="order-1 text-5xl font-extrabold text-white">
+                        45,236
+                    </dd>
+                </div>
+                <div class="flex flex-col mt-10 sm:mt-0" data-aos="fade-up" data-aos-delay="400">
+                    <dt class="order-2 mt-2 text-lg leading-6 font-medium text-indigo-200">
+                        Avg. Resolution Time
+                    </dt>
+                    <dd class="order-1 text-5xl font-extrabold text-white">
+                        2.4 days
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-12">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Team</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Behind Citizen Connect
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    A passionate team of developers, designers, and civic tech enthusiasts dedicated to building smarter cities.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Team Member 1 -->
+                <div class="text-center team-card" data-aos="fade-up">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="profile-pic.png" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Anshuman Shahu</h3>
+                    <p class="text-indigo-600">Full Stack Developer</p>
+                    <p class="mt-2 text-sm text-gray-600">Specializes in AI integration and backend systems</p>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="text-center team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="picofme (3).png" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Kanak Patle</h3>
+                    <p class="text-indigo-600">UI/UX Designer</p>
+                    <p class="mt-2 text-sm text-gray-600">Creates intuitive user experiences for citizens and officials</p>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="text-center team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">David Kim</h3>
+                    <p class="text-indigo-600">Data Scientist</p>
+                    <p class="mt-2 text-sm text-gray-600">Develops AI models for issue classification and prioritization</p>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="text-center team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Sarah Johnson</h3>
+                    <p class="text-indigo-600">Project Manager</p>
+                    <p class="mt-2 text-sm text-gray-600">Coordinates with municipal partners and ensures project success</p>
+                </div>
+
+                <div class="text-center team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Sarah Johnson</h3>
+                    <p class="text-indigo-600">Project Manager</p>
+                    <p class="mt-2 text-sm text-gray-600">Coordinates with municipal partners and ensures project success</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="overflow-hidden rounded-full h-32 w-32 mx-auto mb-4">
+                        <img class="object-cover h-full w-full" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Team Member">
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900">Sarah Johnson</h3>
+                    <p class="text-indigo-600">Project Manager</p>
+                    <p class="mt-2 text-sm text-gray-600">Coordinates with municipal partners and ensures project success</p>
+                </div>
+
+    <!-- CTA Section -->
+    <div class="bg-indigo-700">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
+            <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                <span class="block">Ready to make a difference?</span>
+                <span class="block text-indigo-200">Join Citizen Connect today.</span>
+            </h2>
+            <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0">
+                <div class="inline-flex rounded-md shadow">
+                    <a href="report.html" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-indigo-600 bg-white hover:bg-indigo-50">
+                        Report an Issue
+                    </a>
+                </div>
+                <div class="ml-3 inline-flex rounded-md shadow">
+                    <a href="index.html" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+            <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+                <div class="space-y-8 xl:col-span-1">
+                    <div class="flex items-center">
+                        <i data-feather="map" class="text-white h-8 w-8"></i>
+                        <span class="ml-2 text-xl font-bold text-white">Citizen Connect</span>
+                    </div>
+                    <p class="text-gray-300 text-base">
+                        Building smarter cities through community participation and technology.
+                    </p>
+                </div>
+                <div class="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
+                    <div class="md:grid md:grid-cols-2 md:gap-8">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Solutions</h3>
+                            <ul class="mt-4 space-y-4">
+                                <li><a href="report.html" class="text-base text-gray-300 hover:text-white">Report Issues</a></li>
+                                <li><a href="track.html" class="text-base text-gray-300 hover:text-white">Track Status</a></li>
+                                <li><a href="about.html" class="text-base text-gray-300 hover:text-white">How It Works</a></li>
+                            </ul>
+                        </div>
+                        <div class="mt-12 md:mt-0">
+                            <h3 class="text-sm font-semibold text-gray-300 tracking-wider uppercase">Support</h3>
+                            <ul class="mt-4 space-y-4">
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white">Help Center</a></li>
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white">Contact Us</a></li>
+                                <li><a href="#" class="text-base text-gray-300 hover:text-white">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-300 xl:text-center">
+                    &copy; 2024 Citizen Connect. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize animations and icons
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+            feather.replace();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!-- Track Status Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Status - Citizen Connect</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+        }
+        .status-pending { color: #f59e0b; }
+        .status-in-progress { color: #3b82f6; }
+        .status-resolved { color: #10b981; }
+        .status-closed { color: #6b7280; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="map" class="text-indigo-600 h-8 w-8"></i>
+                        <span class="ml-2 text-xl font-bold text-gray-900">Citizen Connect</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Home</a>
+                    <a href="report.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Report Issue</a>
+                    <a href="track.html" class="text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">Track Status</a>
+                    <a href="about.html" class="text-gray-600 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium">About</a>
+                    <a href="admin.html" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700">Admin Login</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl" data-aos="fade-down">
+                    Track Your Issue Status
+                </h1>
+                <p class="mt-4 max-w-lg mx-auto text-xl" data-aos="fade-up" data-aos-delay="100">
+                    Enter your tracking ID to check the current status of your reported issue.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Track Form -->
+    <div class="max-w-3xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="bg-white shadow rounded-lg overflow-hidden">
+            <div class="px-6 py-8 sm:p-10">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Enter Tracking Details</h2>
+                
+                <form id="trackForm" class="mb-8">
+                    <div class="flex space-x-4">
+                        <input type="text" id="trackingId" name="trackingId" class="flex-1 block w-full py-2 px-3 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="Enter your tracking ID (e.g., CC-2023-00123)">
+                        <button type="submit" class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700">
+                            <i data-feather="search" class="mr-2"></i>
+                            Track Issue
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Status Display (Initially Hidden) -->
+                <div id="statusDisplay" class="hidden">
+                    <div class="border-l-4 border-indigo-500 bg-indigo-50 p-4 mb-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="h-5 w-5 text-indigo-400"></i>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm text-indigo-700">
+                                    Tracking ID: <span id="displayId" class="font-medium"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Issue Details -->
+                    <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Issue Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Category</p>
+                                <p id="issueCategory" class="font-medium"></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Location</p>
+                                <p id="issueLocation" class="font-medium"></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Reported On</p>
+                                <p id="issueDate" class="font-medium"></p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Priority</p>
+                                <p id="issuePriority" class="font-medium"></p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-sm text-gray-500">Description</p>
+                            <p id="issueDescription" class="mt-1"></p>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Timeline -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-4">Status Timeline</h3>
+                        <div class="flow-root">
+                            <ul id="statusTimeline" class="-mb-8">
+                                <!-- Timeline items will be inserted here -->
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Current Status -->
+                    <div class="bg-white border rounded-lg p-6">
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">Current Status</h3>
+                        <div class="flex items-center">
+                            <span id="currentStatusBadge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium"></span>
+                            <span id="statusDescription" class="ml-3 text-sm text-gray-600"></span>
+                        </div>
+                        <div id="assignedDepartment" class="mt-4 text-sm text-gray-600"></div>
+                        <div id="estimatedResolution" class="mt-2 text-sm text-gray-600"></div>
+                    </div>
+                </div>
+                
+                <!-- No Results Message -->
+                <div id="noResults" class="hidden text-center py-12">
+                    <i data-feather="search" class="mx-auto h-12 w-12 text-gray-400"></i>
+                    <h3 class="mt-2 text-sm font-medium text-gray-900">No issue found</h3>
+                    <p class="mt-1 text-sm text-gray-500">Please check your tracking ID and try again.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">About</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Our Mission</a></li>
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Team</a></li>
+                        <li><a href="about.html" class="text-base text-gray-300 hover:text-white">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Support</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">FAQs</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Terms</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Connect</h3>
+                    <div class="mt-4 flex space-x-6">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram" class="h-6 w-6"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="linkedin" class="h-6 w-6"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-700 pt-8">
+                <p class="text-base text-gray-400 text-center">&copy; 2023 Citizen Connect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init();
+        feather.replace();
+        
+        // Sample issue data for demonstration
+        const sampleIssues = {
+            'CC-2023-00123': {
+                category: 'Roads & Potholes',
+                location: 'MG Road, Andheri East, Mumbai',
+                date: 'May 15, 2023',
+                priority: 'High',
+                description: 'Large pothole near the intersection causing traffic issues and vehicle damage.',
+                status: 'in-progress',
+                statusText: 'In Progress',
+                department: 'Public Works Department',
+                estimatedResolution: 'May 25, 2023',
+                timeline: [
+                    { date: 'May 15, 2023', time: '10:30 AM', status: 'Reported', description: 'Issue reported by citizen' },
+                    { date: 'May 16, 2023', time: '9:15 AM', status: 'Under Review', description: 'Issue reviewed and assigned to department' },
+                    { date: 'May 17, 2023', time: '2:45 PM', status: 'In Progress', description: 'Repair work scheduled' }
+                ]
+            },
+            'CC-2023-00124': {
+                category: 'Sanitation & Garbage',
+                location: 'Whitefield, Bangalore',
+                date: 'May 14, 2023',
+                priority: 'Medium',
+                description: 'Garbage not collected for 5 days, causing foul smell in the area.',
+                status: 'pending',
+                statusText: 'Pending',
+                department: 'Sanitation Department',
+                estimatedResolution: 'May 20, 2023',
+                timeline: [
+                    { date: 'May 14, 2023', time: '3:20 PM', status: 'Reported', description: 'Issue reported by citizen' },
+                    { date: 'May 15, 2023', time: '11:05 AM', status: 'Under Review', description: 'Issue assigned to local sanitation team' }
+                ]
+            },
+            'CC-2023-00125': {
+                category: 'Electricity & Streetlights',
+                location: 'Connaught Place, Delhi',
+                date: 'May 13, 2023',
+                priority: 'Medium',
+                description: 'Streetlight not working for 3 weeks, making the area unsafe at night.',
+                status: 'resolved',
+                statusText: 'Resolved',
+                department: 'Electricity Department',
+                estimatedResolution: 'Completed on May 18, 2023',
+                timeline: [
+                    { date: 'May 13, 2023', time: '7:45 PM', status: 'Reported', description: 'Issue reported by citizen' },
+                    { date: 'May 14, 2023', time: '10:30 AM', status: 'Under Review', description: 'Issue assigned to electrical maintenance team' },
+                    { date: 'May 16, 2023', time: '3:15 PM', status: 'In Progress', description: 'Technician dispatched to location' },
+                    { date: 'May 18, 2023', time: '11:20 AM', status: 'Resolved', description: 'Streetlight repaired and functional' }
+                ]
+            }
+        };
+        
+        // Form submission handler
+        document.getElementById('trackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const trackingId = document.getElementById('trackingId').value.trim().toUpperCase();
+            
+            if (sampleIssues[trackingId]) {
+                displayIssueStatus(trackingId, sampleIssues[trackingId]);
+            } else {
+                document.getElementById('statusDisplay').classList.add('hidden');
+                document.getElementById('noResults').classList.remove('hidden');
+            }
+        });
+        
+        // Display issue status
+        function displayIssueStatus(trackingId, issue) {
+            document.getElementById('noResults').classList.add('hidden');
+            document.getElementById('statusDisplay').classList.remove('hidden');
+            
+            // Set basic info
+            document.getElementById('displayId').textContent = trackingId;
+            document.getElementById('issueCategory').textContent = issue.category;
+            document.getElementById('issueLocation').textContent = issue.location;
+            document.getElementById('issueDate').textContent = issue.date;
+            document.getElementById('issuePriority').textContent = issue.priority;
+            document.getElementById('issueDescription').textContent = issue.description;
+            
+            // Set current status
+            const statusBadge = document.getElementById('currentStatusBadge');
+            statusBadge.textContent = issue.statusText;
+            statusBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-sm font-medium status-${issue.status}`;
+            
+            document.getElementById('statusDescription').textContent = getStatusDescription(issue.status);
+            document.getElementById('assignedDepartment').textContent = `Assigned to: ${issue.department}`;
+            document.getElementById('estimatedResolution').textContent = `Estimated resolution: ${issue.estimatedResolution}`;
+            
+            // Build timeline
+            const timelineEl = document.getElementById('statusTimeline');
+            timelineEl.innerHTML = '';
+            
+            issue.timeline.forEach((event, index) => {
+                const isLast = index === issue.timeline.length - 1;
+                const timelineItem = document.createElement('li');
+                timelineItem.className = 'relative pb-8';
+                
+                if (!isLast) {
+                    timelineItem.innerHTML += '<span class="absolute top-4 left-4 -ml-px h-full w-0.5 bg-gray-200" aria-hidden="true"></span>';
+                }
+                
+                timelineItem.innerHTML += `
+                    <div class="relative flex space-x-3">
+                        <div>
+                            <span class="h-8 w-8 rounded-full bg-indigo-500 flex items-center justify-center ring-8 ring-white">
+                                <i data-feather="check" class="h-4 w-4 text-white"></i>
+                            </span>
+                        </div>
+                        <div class="min-w-0 flex-1 pt-1.5 flex justify-between space-x-4">
+                            <div>
+                                <p class="text-sm text-gray-500">${event.description}</p>
+                            </div>
+                            <div class="text-right text-sm whitespace-nowrap text-gray-500">
+                                <time datetime="${event.date}">${event.date}</time>
+                                <div>${event.time}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                timelineEl.appendChild(timelineItem);
+            });
+            
+            feather.replace();
+        }
+        
+        // Get status description
+        function getStatusDescription(status) {
+            const descriptions = {
+                'pending': 'Your issue is in the queue and will be reviewed shortly.',
+                'in-progress': 'Your issue has been assigned and work is underway.',
+                'resolved': 'Your issue has been successfully resolved.',
+                'closed': 'This issue has been closed.'
+            };
+            
+            return descriptions[status] || 'Status information not available.';
+        }
+    </script>
+</body>
+</html>
